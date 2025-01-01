@@ -42,7 +42,7 @@ class MyBlogLinkTest extends BlogTestBase {
   /**
    * Test "My blog" link with regular user.
    */
-  public function testMyBlogLinkWithRegularUser() {
+  public function testMyBlogLinkWithRegularUser() : void {
     $this->drupalLogin($this->regularUser);
     $this->assertSession()->linkExists('My blog');
     $this->assertSession()->linkByHrefExists('/blog/' . $this->regularUser->id());
@@ -51,14 +51,14 @@ class MyBlogLinkTest extends BlogTestBase {
   /**
    * Test "My blog" link with anonymous user.
    */
-  public function testMyBlogLinkWithAnonUser() {
+  public function testMyBlogLinkWithAnonUser() : void {
     $this->assertSession()->linkNotExists('My blog');
   }
 
   /**
    * Test "Personal blog link" entry.
    */
-  public function testPersonalBlogLinkWithManageDisplayPage() {
+  public function testPersonalBlogLinkWithManageDisplayPage() : void {
     $this->drupalLogin($this->regularUser);
     // Add "Personal blog link" psuedo-field.
     $this->drupalGet('admin/config/people/accounts/display');

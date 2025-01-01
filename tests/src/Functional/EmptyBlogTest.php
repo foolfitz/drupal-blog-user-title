@@ -42,7 +42,7 @@ class EmptyBlogTest extends BrowserTestBase {
   /**
    * Test empty blog lists (all blog).
    */
-  public function testAllBlogEmptyLists() {
+  public function testAllBlogEmptyLists() : void {
     $this->drupalLogin($this->bloggerNoEntries);
     $this->drupalGet('blog');
     $this->assertSession()->pageTextContains('No blog entries have been created.');
@@ -51,7 +51,7 @@ class EmptyBlogTest extends BrowserTestBase {
   /**
    * Test empty personal blog.
    */
-  public function testEmptyPersonalBlog() {
+  public function testEmptyPersonalBlog() : void {
     $this->drupalLogin($this->bloggerNoEntries);
     $this->drupalGet('blog/' . $this->bloggerNoEntries->id());
     $this->assertSession()->pageTextContains($this->bloggerNoEntries->getDisplayName() . ' has not created any blog entries.');

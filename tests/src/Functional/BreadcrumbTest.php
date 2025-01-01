@@ -38,7 +38,7 @@ class BreadcrumbTest extends BlogTestBase {
   /**
    * Blog node type breadcrumb test.
    */
-  public function testBlogNodeBreadcrumb() {
+  public function testBlogNodeBreadcrumb() : void {
     $blog_nid = array_rand($this->blogNodes1);
     $blog_owner = $this->blogNodes1[$blog_nid]->getOwner();
     $this->drupalGet('node/' . $blog_nid);
@@ -58,10 +58,10 @@ class BreadcrumbTest extends BlogTestBase {
   /**
    * Other node type breadcrumb test.
    */
-  public function testOtherNodeBreadcrumb() {
+  public function testOtherNodeBreadcrumb() : void {
     $article_nid = array_rand($this->articleNodes1);
     $article_owner = $this->articleNodes1[$article_nid]->getOwner();
-    $blog_name = $this->container->get('blog.lister')->userBlogTitle($article_owner);
+    $blog_name = (string) $this->container->get('blog.lister')->userBlogTitle($article_owner);
     $this->drupalGet('node/' . $article_nid);
     $links = $this->getSession()
       ->getPage()

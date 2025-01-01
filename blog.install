@@ -8,7 +8,7 @@
 /**
  * Add enforced configuration dependencies.
  */
-function blog_update_9001(&$sandbox) {
+function blog_update_9001(array &$sandbox) : void {
   $config_items = [
     'field.storage.node.field_blog_comments',
     'field.storage.node.field_blog_tags',

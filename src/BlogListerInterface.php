@@ -2,6 +2,7 @@
 
 namespace Drupal\blog;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\user\UserInterface;
 
 /**
@@ -12,6 +13,6 @@ interface BlogListerInterface {
   /**
    * Returns a title for a user blog.
    */
-  public function userBlogTitle(UserInterface $user);
+  public function userBlogTitle(UserInterface $user) : TranslatableMarkup;
 
 }

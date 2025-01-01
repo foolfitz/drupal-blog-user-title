@@ -42,7 +42,7 @@ class BasicBlogTest extends BlogTestBase {
   /**
    * Test personal blog title.
    */
-  public function testPersonalBlogTitle() {
+  public function testPersonalBlogTitle() : void {
     $this->drupalLogin($this->regularUser);
     $this->drupalGet('blog/' . $this->blogger1->id());
     $this->assertSession()->statusCodeEquals(200);
@@ -52,7 +52,7 @@ class BasicBlogTest extends BlogTestBase {
   /**
    * View the blog of a user with no blog entries as another user.
    */
-  public function testBlogPageNoEntries() {
+  public function testBlogPageNoEntries() : void {
     $this->drupalLogin($this->regularUser);
     $this->drupalGet('blog/' . $this->bloggerNoEntries->id());
     $this->assertSession()->statusCodeEquals(200);
@@ -63,7 +63,7 @@ class BasicBlogTest extends BlogTestBase {
   /**
    * View blog block.
    */
-  public function testBlogBlock() {
+  public function testBlogBlock() : void {
     // Place the recent blog posts block.
     $blog_block = $this->drupalPlaceBlock('views_block:blog-blog_block');
     // Verify the blog block was displayed.

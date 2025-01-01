@@ -43,7 +43,7 @@ class BlogLister implements BlogListerInterface {
    * @return \Drupal\Core\StringTranslation\TranslatableMarkup
    *   Title string.
    */
-  public function userBlogTitle(UserInterface $user) {
+  public function userBlogTitle(UserInterface $user) : TranslatableMarkup {
     return new TranslatableMarkup("@username's blog", ['@username' => $user->getDisplayName()]);
   }
 

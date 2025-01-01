@@ -4,6 +4,7 @@ namespace Drupal\blog\Controller;
 
 use Drupal\blog\BlogListerInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\user\UserInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -43,10 +44,10 @@ class BlogController implements ContainerInjectionInterface {
    *
    * @param \Drupal\user\UserInterface $user
    *
-   * @return string
+   * @return TranslatableMarkup
    *   A title string for a user blog page.
    */
-  public function userBlogTitle(UserInterface $user) {
+  public function userBlogTitle(UserInterface $user) : TranslatableMarkup {
     return $this->blogLister->userBlogTitle($user);
   }
 

@@ -41,7 +41,7 @@ class InstallUninstallTest extends BrowserTestBase {
   /**
    * Tests module re-install.
    */
-  public function testReinstall() {
+  public function testReinstall() : void {
     $problems = $this->moduleInstaller->validateUninstall(['blog']);
     $this::assertEmpty($problems);
     $this->moduleInstaller->uninstall(['blog']);
@@ -55,7 +55,7 @@ class InstallUninstallTest extends BrowserTestBase {
   /**
    * Tests module uninstall.
    */
-  public function testUninstall() {
+  public function testUninstall() : void {
     // Create blogger user.
     $blogger = $this->drupalCreateUser([
       'create blog_post content',
