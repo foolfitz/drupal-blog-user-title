@@ -63,6 +63,14 @@ function blog_help(string $path, RouteMatchInterface $route_match) : string {
       $output .= '<dt>' . t('Blocks') . '</dt>';
       $output .= '<dd>' . t('The Blog module also creates a default <em>Recent blog posts</em> block that may be enabled at the <a href="@blocks">blocks administration page</a>.', ['@blocks' => Url::fromRoute('block.admin_display')->toString()]) . '</dd>';
       $output .= '</dl>';
+      // Add a link to the Drupal.org project.
+      $output .= '<p>';
+      $output .= t('Visit the <a href=":project_link">Blog change module project page</a> on Drupal.org and more <a href=":doc">online documentation for the Blog module.</a>.', [
+        ':project_link' => 'https://www.drupal.org/project/blog',
+        ':doc' => 'https://git.drupalcode.org/project/blog/-/blob/3.x/README.md'
+      ]);
+      $output .= '</p>';
+
   }
   return $output;
 }
