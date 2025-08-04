@@ -105,6 +105,35 @@ function blog_node_links_alter(array &$node_links, NodeInterface $entity, array 
 }
 
 /**
+ * Implements hook_views_pre_render().
+ */
+function blog_views_pre_render($view) {
+  if ($view->id() == 'blog' && in_array($view->current_display, ['blog_user_all', 'feed_2'])) {
+    // Get user ID parameter
+    $uid = $view->args[0] ?? NULL;
+    
+    if ($uid && is_numeric($uid)) {
+      try {
+        $user = \Drupal::entityTypeManager()->getStorage('user')->load($uid);
+        
+        if ($user && $user->hasField('field_blog_title')) {
+          $blog_title = $user->get('field_blog_title')->value;
+          
+          if (!empty($blog_title)) {
+            // Dynamically modify view title
+            $view->setTitle($blog_title);
+          }
+        }
+      }
+      catch (\Exception $e) {
+        // Log error but don't interrupt rendering
+        \Drupal::logger('blog')->error('Error setting blog title: @error', ['@error' => $e->getMessage()]);
+      }
+    }
+  }
+}
+
+/**
  * Helper function to determine if a user has blog posts already.
  *
  * @param \Drupal\user\UserInterface|NULL $account
