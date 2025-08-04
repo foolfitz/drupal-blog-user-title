@@ -44,6 +44,15 @@ class BlogLister implements BlogListerInterface {
    *   Title string.
    */
   public function userBlogTitle(UserInterface $user) : TranslatableMarkup {
+    // Check if user has custom blog title
+    if ($user->hasField('field_blog_title')) {
+      $blog_title = $user->get('field_blog_title')->value;
+      if (!empty($blog_title)) {
+        return new TranslatableMarkup($blog_title);
+      }
+    }
+    
+    // If no custom title, use default format
     return new TranslatableMarkup("@username's blog", ['@username' => $user->getDisplayName()]);
   }
 
