@@ -55,7 +55,15 @@ class BlogBreadcrumbBuilder implements BreadcrumbBuilderInterface {
     $breadcrumb->addCacheContexts(['route']);
     $links[] = Link::createFromRoute($this->t('Home'), '<front>');
     $links[] = Link::fromTextAndUrl($this->t('Blogs'), Url::fromUri('internal:/blog'));
-    $title_text = $this->blogLister->userBlogTitle($node->getOwner());
+    
+    // Get the user and ensure field_blog_title is loaded
+    $user = $node->getOwner();
+    if ($user) {
+      // Reload user to ensure all fields are loaded, especially field_blog_title
+      $user = \Drupal::entityTypeManager()->getStorage('user')->load($user->id());
+    }
+    
+    $title_text = $this->blogLister->userBlogTitle($user);
     $blog_url = Url::fromUri('internal:/blog/' . $node->getOwnerId());
     $links[] = Link::fromTextAndUrl($title_text, $blog_url);
     return $breadcrumb->setLinks($links);
