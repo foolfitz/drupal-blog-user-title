@@ -81,18 +81,26 @@ function blog_help(string $path, RouteMatchInterface $route_match) : string {
 function blog_node_links_alter(array &$node_links, NodeInterface $entity, array &$context) : void {
   if ($entity->getEntityTypeId() == 'node' && $entity->bundle() == 'blog_post' && $context['view_mode'] != 'rss') {
     $links = [];
+    
+    // Get the user and ensure field_blog_title is loaded
+    $user = $entity->getOwner();
+    if ($user) {
+      // Reload user to ensure all fields are loaded, especially field_blog_title
+      $user = \Drupal::entityTypeManager()->getStorage('user')->load($user->id());
+    }
+    
+    // Use BlogLister service to get the correct blog title
+    $blog_lister = \Drupal::service('blog.lister');
+    $blog_title = $blog_lister->userBlogTitle($user);
+    
     $links['blog_usernames_blog'] = [
-      'title' => t("@username's Blog", [
-        '@username' => $entity->getOwner()
-          ->getDisplayName(),
-      ]),
+      'title' => $blog_title,
       'url' => Url::fromRoute('view.blog.blog_user_all', [
         'arg_0' => $entity->getOwnerId(),
       ]),
       'attributes' => [
         'title' => t("Read @username's latest blog entries.", [
-          '@username' => $entity->getOwner()
-            ->getDisplayName(),
+          '@username' => $user->getDisplayName(),
         ]),
       ],
     ];
